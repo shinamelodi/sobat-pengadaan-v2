@@ -1,0 +1,157 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { STAGES, SITE } from '../data/site';
+
+const all = (await getCollection('artikel', ({ data }) => !data.draft)).sort((a, b) => a.data.number - b.data.number);
+const byStage = STAGES.map((s) => ({ ...s, items: all.filter((a) => a.data.stage === s.id) })).filter((s) => s.items.length);
+const first = all[0];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: SITE.url,
+  inLanguage: 'id-ID',
+  description: SITE.description,
+};
+---
+
+<Base description={SITE.description} path="/" jsonLd={jsonLd}>
+  <section class="hero">
+    <div class="wrap">
+      <h1 class="hero-title">Memahami aturan, <mark class="stabilo">memudahkan pengadaan.</mark></h1>
+
+      <div class="lede-row">
+        <div class="lede-col">
+          <p class="lede">
+            Aturan pengadaan barang/jasa pemerintah tersebar di banyak peraturan dan terus berubah. Sobat Pengadaan
+            menjelaskannya dengan bahasa yang jelas: apa aturannya, apa artinya, dan apa yang perlu Anda lakukan dan
+            cek.
+          </p>
+        </div>
+
+        <div class="lede-col">
+          <p class="col-label">Untuk siapa</p>
+          <ul class="who">
+            <li>Penyedia dan staf administrasi tender</li>
+            <li>PPK</li>
+            <li>Pokja Pemilihan dan Pejabat Pengadaan</li>
+            <li>UMKM yang mulai ikut pengadaan</li>
+            <li>Siapa saja yang sedang belajar PBJ</li>
+          </ul>
+        </div>
+
+        <div class="lede-col">
+          <a class="start" href={`/artikel/${first.id}/`}>
+            <span class="start-label">Mulai dari dasar</span>
+            <span class="start-title">{first.data.title}</span>
+            <span class="start-go">Baca artikelnya</span>
+          </a>
+          <div class="search" id="cari-wrap" hidden>
+            <label for="cari">Cari topik, misalnya HPS atau tender</label>
+            <input id="cari" type="search" autocomplete="off" inputmode="search" placeholder="Ketik kata kunci" />
+            <p class="search-status" id="cari-status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="where" id="tahap" aria-labelledby="tahap-judul">
+    <div class="wrap">
+      <h2 class="section-title" id="tahap-judul">Anda di tahap mana?</h2>
+      <p class="section-sub">Pilih tahap pengadaan yang sedang Anda kerjakan. Artikel disusun mengikuti urutan prosesnya.</p>
+
+      <nav class="strip" aria-label="Tahap pengadaan">
+        {byStage.map((s) => (
+          <a href={`#${s.id}`}>
+            <span class="strip-name">{s.name}</span>
+            <span class="strip-count">{s.items.length} artikel</span>
+          </a>
+        ))}
+      </nav>
+
+      <div class="board" id="papan">
+        {byStage.map((s) => (
+          <section class="notice" id={s.id} aria-labelledby={`h-${s.id}`}>
+            <h3 id={`h-${s.id}`}>{s.name}</h3>
+            <p class="notice-note">{s.note}</p>
+            <ol class="arts">
+              {s.items.map((a) => (
+                <li>
+                  <span class="no" aria-hidden="true">{a.data.number}</span>
+                  <span>
+                    <a class="t hl" href={`/artikel/${a.id}/`}>{a.data.title}</a>
+                    <span class="m">± {a.data.readingMinutes} menit baca</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))}
+      </div>
+      <p class="empty" id="kosong" hidden>Tidak ada artikel yang cocok. Coba kata lain, misalnya HPS atau tender.</p>
+    </div>
+  </section>
+
+  <section class="why" aria-labelledby="why-judul">
+    <div class="wrap why-grid">
+      <h2 class="section-title" id="why-judul">Kenapa Sobat Pengadaan ada</h2>
+      <div class="why-text">
+        <p>
+          Membaca peraturan pengadaan sambil mengerjakan dokumen tender atau dokumen pengadaan bukan pekerjaan ringan.
+          Perpres 16/2018 sudah diubah dengan Perpres 12/2021 dan Perpres 46/2025, sedangkan pedoman persiapan dan
+          pelaksanaannya diperbarui melalui Peraturan LKPP No. 3 Tahun 2026 (menggantikan Peraturan LKPP No. 12 Tahun
+          2021) serta Peraturan LKPP No. 2 Tahun 2026 tentang Katalog Elektronik.
+        </p>
+        <p>
+          Karena itu setiap artikel di sini menunjukkan dasar aturannya, termasuk bagian yang sudah berubah, lalu
+          menerjemahkannya menjadi langkah yang bisa dikerjakan. Anda bisa mengecek rujukannya sendiri di sumber
+          resmi.
+        </p>
+        <p>
+          Sobat Pengadaan adalah media edukasi independen. Bukan konsultan tender, bukan agen penyedia, dan tidak
+          memakai informasi nonpublik. Semua yang dibahas bersumber dari peraturan yang terbuka untuk umum.
+        </p>
+
+        <ul class="method" aria-label="Urutan pembahasan sebagian besar artikel">
+          <li><b>Masalah</b><span>Situasi nyata yang sering membuat orang tersandung.</span></li>
+          <li><b>Dasar aturan</b><span>Peraturan yang berlaku, termasuk perubahannya.</span></li>
+          <li><b>Penjelasan</b><span>Arti aturan itu dalam bahasa sehari-hari.</span></li>
+          <li><b>Contoh</b><span>Penerapannya dalam satu kasus.</span></li>
+          <li><b>Kesalahan umum</b><span>Hal yang sering keliru dipahami.</span></li>
+          <li><b>Cara menerapkan</b><span>Apa yang perlu Anda lakukan dan cek.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const wrap = document.getElementById('cari-wrap');
+    const input = document.getElementById('cari') as HTMLInputElement | null;
+    const status = document.getElementById('cari-status');
+    const empty = document.getElementById('kosong');
+    if (wrap && input && status) {
+      wrap.hidden = false;
+      const items = Array.from(document.querySelectorAll<HTMLLIElement>('.arts li'));
+      const notices = Array.from(document.querySelectorAll<HTMLElement>('.notice'));
+      const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const run = () => {
+        const q = norm(input.value.trim());
+        let shown = 0;
+        items.forEach((li) => {
+          const hit = !q || norm(li.textContent ?? '').includes(q);
+          li.hidden = !hit;
+          if (hit) shown++;
+        });
+        notices.forEach((n) => {
+          n.hidden = !n.querySelector('.arts li:not([hidden])');
+        });
+        if (empty) empty.hidden = shown !== 0;
+        status.textContent = q ? (shown ? `${shown} artikel ditemukan.` : '') : '';
+      };
+      input.addEventListener('input', run);
+    }
+  </script>
+</Base>

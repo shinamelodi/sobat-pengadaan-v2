@@ -1,0 +1,99 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { SITE } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  path?: string;
+  type?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>;
+}
+
+const { title, description = SITE.description, path = Astro.url.pathname, type = 'website', jsonLd } = Astro.props;
+const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}: ${SITE.tagline}`;
+const canonical = new URL(path, SITE.url).href;
+const current = Astro.url.pathname;
+const nav = [
+  { href: '/artikel/', label: 'Artikel' },
+  { href: '/#tahap', label: 'Tahapan' },
+  { href: '/tentang/', label: 'Tentang' },
+];
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#304050" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href="/fonts/archivo-narrow-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="id_ID" />
+    <meta name="twitter:card" content="summary" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="skip" href="#isi">Langsung ke isi</a>
+    <header class="masthead">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label="Sobat Pengadaan, ke beranda">
+          <Logo />
+          <span class="brand-name">Sobat Pengadaan</span>
+        </a>
+        <nav class="nav" aria-label="Navigasi utama">
+          {nav.map((n) => <a class="hl" href={n.href} aria-current={current === n.href ? 'page' : undefined}>{n.label}</a>)}
+        </nav>
+      </div>
+    </header>
+
+    <main id="isi">
+      <slot />
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <div class="foot-grid">
+          <div>
+            <div class="foot-brand">Sobat Pengadaan</div>
+            <p>{SITE.tagline}</p>
+            <p>
+              Media edukasi independen tentang Pengadaan Barang/Jasa Pemerintah. Bukan konsultan tender, bukan agen
+              penyedia, dan tidak memakai informasi nonpublik.
+            </p>
+          </div>
+          <div>
+            <h2>Jelajahi</h2>
+            <ul>
+              <li><a href="/artikel/">Semua artikel</a></li>
+              <li><a href="/#tahap">Pilih tahap pengadaan</a></li>
+              <li><a href="/tentang/">Tentang dan disclaimer</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Sumber resmi</h2>
+            <ul>
+              <li><a href="https://www.lkpp.go.id" rel="noopener" target="_blank">LKPP</a></li>
+              <li><a href="https://peraturan.bpk.go.id" rel="noopener" target="_blank">JDIH BPK</a></li>
+            </ul>
+          </div>
+        </div>
+        <small>
+          Materi bersifat edukatif dan umum. Untuk keputusan pengadaan yang spesifik, rujuk peraturan resmi terbaru.
+          © {new Date().getFullYear()} {SITE.name}
+        </small>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "sobat-pengadaan-v2",
+  "world": "baris-pengumuman",
+  "seedReference": "seed:f12d45b7298acc1c",
+  "mode": "persuade",
+  "colors": {
+    "paper": "#f3f5f6",
+    "paper2": "#e8edf0",
+    "white": "#ffffff",
+    "ink": "#1b2832",
+    "slate": "#304050",
+    "slateSoft": "#526577",
+    "gold": "#c09040",
+    "goldInk": "#75531a",
+    "rule": "#c2cbd2"
+  },
+  "typography": {
+    "display": "Archivo Narrow",
+    "text": "Source Serif 4"
+  }
+}

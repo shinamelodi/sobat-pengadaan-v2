@@ -1,0 +1,135 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { SITE, stageName } from '../../data/site';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('artikel', ({ data }) => !data.draft)).sort((a, b) => a.data.number - b.data.number);
+  return all.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, prev: all[i - 1] ?? null, next: all[i + 1] ?? null, all },
+  }));
+}
+
+const { entry, prev, next, all } = Astro.props;
+const { Content, headings } = await render(entry);
+const toc = headings.filter((h) => h.depth === 2);
+const related = all.filter((a) => a.data.stage === entry.data.stage && a.id !== entry.id);
+const subscribeUrl = import.meta.env.PUBLIC_SUBSCRIBE_URL as string | undefined;
+const path = `/artikel/${entry.id}/`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: entry.data.title,
+  description: entry.data.description,
+  inLanguage: 'id-ID',
+  mainEntityOfPage: new URL(path, SITE.url).href,
+  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+};
+---
+
+<Base title={entry.data.title} description={entry.data.description} path={path} type="article" jsonLd={jsonLd}>
+  <div class="wrap">
+    <p class="crumbs">
+      <a class="hl" href="/artikel/">Artikel</a> /
+      <a class="hl" href={`/#${entry.data.stage}`}>{stageName(entry.data.stage)}</a>
+    </p>
+
+    <header class="article-head">
+      <h1 class="article-title">{entry.data.title}</h1>
+      <p class="article-meta">
+        <span>Tahap: <b>{stageName(entry.data.stage)}</b></span>
+        <span>± {entry.data.readingMinutes} menit baca</span>
+      </p>
+    </header>
+
+    <div class="read-grid">
+      {toc.length > 0 && (
+        <aside class="toc" aria-label="Isi artikel">
+          <h2>Isi artikel</h2>
+          <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+        </aside>
+      )}
+
+      <article class="prose" data-slug={entry.id}>
+        {toc.length > 0 && (
+          <details class="toc-m">
+            <summary>Isi artikel</summary>
+            <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+          </details>
+        )}
+        <Content />
+      </article>
+    </div>
+
+    <section class="after" aria-label="Lanjut membaca">
+      <div class="after-grid">
+        <div>
+          <h2>Baca terkait di tahap {stageName(entry.data.stage)}</h2>
+          {related.length > 0 ? (
+            <ul>
+              {related.map((a) => (
+                <li>
+                  <a class="hl" href={`/artikel/${a.id}/`}>{a.data.title}</a>
+                  <span class="m">± {a.data.readingMinutes} menit baca</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>Belum ada artikel lain di tahap ini.</p>
+          )}
+        </div>
+        <div>
+          {subscribeUrl ? (
+            <div class="subscribe">
+              <h2>Kabari saya saat ada artikel baru</h2>
+              <p>Cukup alamat email. Tidak ada hal lain yang dikirim.</p>
+              <form action={subscribeUrl} method="post">
+                <label class="sr-only" for="sub-email" style="position:absolute;left:-9999px">Alamat email</label>
+                <input id="sub-email" type="email" name="email" required placeholder="nama@email.com" autocomplete="email" />
+                <button type="submit">Kabari saya</button>
+              </form>
+            </div>
+          ) : (
+            <p>
+              Materi ini bersifat edukatif dan umum. Untuk keputusan pengadaan yang spesifik, rujuk peraturan resmi
+              terbaru melalui <a href="https://peraturan.bpk.go.id" rel="noopener" target="_blank">JDIH BPK</a> atau
+              <a href="https://www.lkpp.go.id" rel="noopener" target="_blank"> LKPP</a>.
+            </p>
+          )}
+        </div>
+      </div>
+
+      <nav class="pn" aria-label="Artikel sebelum dan sesudah">
+        {prev ? (
+          <a href={`/artikel/${prev.id}/`}><small>Sebelumnya</small>{prev.data.title}</a>
+        ) : <span></span>}
+        {next ? (
+          <a class="next" href={`/artikel/${next.id}/`}><small>Berikutnya</small>{next.data.title}</a>
+        ) : <span></span>}
+      </nav>
+    </section>
+  </div>
+
+  <script>
+    const root = document.querySelector<HTMLElement>('.prose[data-slug]');
+    if (root) {
+      const key = 'sp:cek:' + root.dataset.slug;
+      const boxes = Array.from(root.querySelectorAll<HTMLInputElement>('.task-list-item input[type="checkbox"]'));
+      if (boxes.length) {
+        let saved: Record<number, boolean> = {};
+        try { saved = JSON.parse(localStorage.getItem(key) || '{}'); } catch { saved = {}; }
+        boxes.forEach((b, i) => {
+          b.disabled = false;
+          b.checked = !!saved[i];
+          b.setAttribute('aria-label', b.closest('li')?.textContent?.trim() ?? 'Item checklist');
+          b.addEventListener('change', () => {
+            saved[i] = b.checked;
+            try { localStorage.setItem(key, JSON.stringify(saved)); } catch {}
+          });
+        });
+      }
+    }
+  </script>
+</Base>

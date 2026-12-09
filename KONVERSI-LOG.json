@@ -1,0 +1,455 @@
+{
+ "index": [
+  {
+   "slug": "apa-itu-pengadaan-barang-jasa-pemerintah",
+   "number": 1,
+   "title": "Apa Itu Pengadaan Barang/Jasa Pemerintah?",
+   "stage": "dasar",
+   "words": 897,
+   "draft": false,
+   "src": "New folder\\Apa Itu Pengadaan Barang.docx"
+  },
+  {
+   "slug": "tahapan-pengadaan-barang-jasa-pemerintah",
+   "number": 2,
+   "title": "Tahapan Pengadaan Barang/Jasa Pemerintah",
+   "stage": "dasar",
+   "words": 2335,
+   "draft": false,
+   "src": "artikel-02-tahapan-pbj.docx"
+  },
+  {
+   "slug": "siapa-saja-yang-terlibat-dalam-pbj",
+   "number": 3,
+   "title": "Siapa Saja yang Terlibat dalam PBJ?",
+   "stage": "dasar",
+   "words": 2055,
+   "draft": false,
+   "src": "artikel-03-pelaku-pbj.docx"
+  },
+  {
+   "slug": "perbedaan-ppk-pokja-dan-pejabat-pengadaan",
+   "number": 4,
+   "title": "Perbedaan PPK, Pokja Pemilihan, dan Pejabat Pengadaan",
+   "stage": "dasar",
+   "words": 2722,
+   "draft": false,
+   "src": "artikel-04-perbedaan-ppk-pokja-pp.docx"
+  },
+  {
+   "slug": "perbedaan-penyedia-dan-pelaku-pengadaan",
+   "number": 5,
+   "title": "Perbedaan Penyedia dan Pelaku Pengadaan",
+   "stage": "dasar",
+   "words": 2140,
+   "draft": false,
+   "src": "artikel-05-penyedia-vs-pelaku-pengadaan.docx"
+  },
+  {
+   "slug": "apa-itu-perencanaan-pengadaan",
+   "number": 6,
+   "title": "Apa Itu Perencanaan Pengadaan?",
+   "stage": "perencanaan",
+   "words": 2018,
+   "draft": false,
+   "src": "artikel-06-apa-itu-perencanaan-pengadaan.docx"
+  },
+  {
+   "slug": "apa-itu-rup",
+   "number": 7,
+   "title": "Apa Itu RUP dan Kenapa Penting?",
+   "stage": "perencanaan",
+   "words": 1686,
+   "draft": false,
+   "src": "artikel-07-apa-itu-rup.docx"
+  },
+  {
+   "slug": "apa-itu-identifikasi-kebutuhan",
+   "number": 8,
+   "title": "Apa Itu Identifikasi Kebutuhan?",
+   "stage": "perencanaan",
+   "words": 2012,
+   "draft": false,
+   "src": "artikel-08-identifikasi-kebutuhan.docx"
+  },
+  {
+   "slug": "apa-itu-spesifikasi-teknis",
+   "number": 9,
+   "title": "Apa Itu Spesifikasi Teknis?",
+   "stage": "perencanaan",
+   "words": 2220,
+   "draft": false,
+   "src": "artikel-09- Apa Itu Spesifikasi Teknis.docx"
+  },
+  {
+   "slug": "apa-itu-kak",
+   "number": 10,
+   "title": "Apa Itu KAK (Kerangka Acuan Kerja)?",
+   "stage": "perencanaan",
+   "words": 2109,
+   "draft": false,
+   "src": "artikel-10-apa-itu-kak.docx"
+  },
+  {
+   "slug": "apa-itu-hps",
+   "number": 11,
+   "title": "Apa Itu HPS dan Kenapa Penting?",
+   "stage": "persiapan",
+   "words": 2342,
+   "draft": false,
+   "src": "artikel-11-apa-itu-hps.docx"
+  },
+  {
+   "slug": "bagaimana-hps-disusun",
+   "number": 12,
+   "title": "Bagaimana HPS Disusun?",
+   "stage": "persiapan",
+   "words": 2309,
+   "draft": false,
+   "src": "artikel-12-bagaimana-hps-disusun.docx"
+  },
+  {
+   "slug": "apa-itu-rancangan-kontrak",
+   "number": 14,
+   "title": "Apa Itu Rancangan Kontrak?",
+   "stage": "persiapan",
+   "words": 2861,
+   "draft": false,
+   "src": "artikel-14-rancangan-kontrak.docx"
+  },
+  {
+   "slug": "yang-perlu-disiapkan-sebelum-pemilihan",
+   "number": 15,
+   "title": "Apa yang Perlu Disiapkan Sebelum Pemilihan?",
+   "stage": "persiapan",
+   "words": 2527,
+   "draft": false,
+   "src": "artikel-15-persiapan-pemilihan.docx"
+  },
+  {
+   "slug": "apa-itu-tender",
+   "number": 16,
+   "title": "Apa Itu Tender?",
+   "stage": "pemilihan",
+   "words": 2653,
+   "draft": false,
+   "src": "artikel-16-apa-itu-tender.docx"
+  },
+  {
+   "slug": "apa-itu-pengadaan-langsung",
+   "number": 17,
+   "title": "Apa Itu Pengadaan Langsung?",
+   "stage": "pemilihan",
+   "words": 2502,
+   "draft": false,
+   "src": "artikel-17-pengadaan-langsung.docx"
+  },
+  {
+   "slug": "apa-itu-e-purchasing",
+   "number": 18,
+   "title": "Apa Itu E-Purchasing?",
+   "stage": "pemilihan",
+   "words": 2559,
+   "draft": false,
+   "src": "APA ITU E-PURCHASING.docx"
+  },
+  {
+   "slug": "apa-itu-seleksi",
+   "number": 19,
+   "title": "Apa Itu Seleksi?",
+   "stage": "pemilihan",
+   "words": 2698,
+   "draft": false,
+   "src": "artikel-19-apa-itu-seleksi.docx"
+  },
+  {
+   "slug": "tahapan-pemilihan-penyedia",
+   "number": 20,
+   "title": "Apa Itu Tahapan Pemilihan Penyedia?",
+   "stage": "pemilihan",
+   "words": 1983,
+   "draft": false,
+   "src": "artikel-20-tahapan-pemilihan-penyedia.docx"
+  },
+  {
+   "slug": "apa-itu-evaluasi-administrasi",
+   "number": 21,
+   "title": "Apa Itu Evaluasi Administrasi?",
+   "stage": "evaluasi",
+   "words": 4867,
+   "draft": false,
+   "src": "artikel-21-evaluasi-administrasi.docx"
+  },
+  {
+   "slug": "apa-itu-evaluasi-teknis",
+   "number": 22,
+   "title": "Apa Itu Evaluasi Teknis?",
+   "stage": "evaluasi",
+   "words": 2546,
+   "draft": false,
+   "src": "artikel-22-evaluasi-teknis.docx"
+  },
+  {
+   "slug": "apa-itu-evaluasi-harga",
+   "number": 23,
+   "title": "Apa Itu Evaluasi Harga?",
+   "stage": "evaluasi",
+   "words": 2503,
+   "draft": false,
+   "src": "artikel-23-evaluasi-harga.docx"
+  },
+  {
+   "slug": "apa-itu-evaluasi-kualifikasi",
+   "number": 24,
+   "title": "Apa Itu Evaluasi Kualifikasi?",
+   "stage": "evaluasi",
+   "words": 2014,
+   "draft": false,
+   "src": "artikel-24-evaluasi-kualifikasi.docx"
+  },
+  {
+   "slug": "kesalahan-yang-menyebabkan-penawaran-gugur",
+   "number": 25,
+   "title": "Kesalahan yang Dapat Menyebabkan Penawaran Gugur",
+   "stage": "evaluasi",
+   "words": 2435,
+   "draft": false,
+   "src": "artikel-25-kesalahan-penawaran-gugur.docx"
+  },
+  {
+   "slug": "checklist-sebelum-mengikuti-tender",
+   "number": 26,
+   "title": "Checklist Sebelum Mengikuti Tender",
+   "stage": "penyedia",
+   "words": 1337,
+   "draft": false,
+   "src": "artikel-26-checklist-sebelum-tender.docx"
+  },
+  {
+   "slug": "dokumen-yang-perlu-disiapkan-penyedia",
+   "number": 27,
+   "title": "Dokumen Apa Saja yang Perlu Disiapkan Penyedia?",
+   "stage": "penyedia",
+   "words": 2468,
+   "draft": false,
+   "src": "artikel-27-dokumen-penyedia.docx"
+  },
+  {
+   "slug": "cara-membaca-dokumen-pemilihan",
+   "number": 28,
+   "title": "Cara Membaca Dokumen Pemilihan",
+   "stage": "penyedia",
+   "words": 1731,
+   "draft": false,
+   "src": "artikel-28-cara-membaca-dokumen-pemilihan.docx"
+  },
+  {
+   "slug": "kesalahan-umum-penyedia-saat-mengikuti-tender",
+   "number": 29,
+   "title": "Kesalahan Umum Penyedia Saat Mengikuti Tender",
+   "stage": "penyedia",
+   "words": 2737,
+   "draft": false,
+   "src": "artikel-29-kesalahan-umum-penyedia.docx"
+  },
+  {
+   "slug": "tender-readiness-checklist",
+   "number": 30,
+   "title": "Tender Readiness Checklist",
+   "stage": "penyedia",
+   "words": 1493,
+   "draft": false,
+   "src": "artikel-30-tender-readiness-checklist.docx"
+  },
+  {
+   "slug": "apa-itu-persiapan-pemilihan-oleh-pokja",
+   "number": 21,
+   "title": "Apa Itu Persiapan Pemilihan oleh Pokja?",
+   "stage": "pemilihan",
+   "words": 3930,
+   "draft": true,
+   "src": "artikel-21-persiapan-pemilihan-pokja.docx"
+  },
+  {
+   "slug": "apa-itu-mini-kompetisi",
+   "number": 99,
+   "title": "Apa Itu Mini Kompetisi dalam E-Purchasing?",
+   "stage": "pemilihan",
+   "words": 1813,
+   "draft": true,
+   "src": "Apa Itu Mini Kompetisi dalam E.docx"
+  }
+ ],
+ "logs": [
+  [
+   "apa-itu-pengadaan-barang-jasa-pemerintah",
+   "dropped brand sign-off",
+   "Sobat Pengadaan — Memahami Aturan, Memudahkan Pengadaan."
+  ],
+  [
+   "tahapan-pengadaan-barang-jasa-pemerintah",
+   "dropped brand sign-off",
+   "Sobat Pengadaan — Memahami Aturan, Memudahkan Pengadaan."
+  ],
+  [
+   "siapa-saja-yang-terlibat-dalam-pbj",
+   "dropped brand sign-off",
+   "Sobat Pengadaan — Memahami Aturan, Memudahkan Pengadaan."
+  ],
+  [
+   "perbedaan-ppk-pokja-dan-pejabat-pengadaan",
+   "dropped brand sign-off",
+   "Sobat Pengadaan — Memahami Aturan, Memudahkan Pengadaan."
+  ],
+  [
+   "perbedaan-penyedia-dan-pelaku-pengadaan",
+   "dropped brand sign-off",
+   "Sobat Pengadaan — Memahami Aturan, Memudahkan Pengadaan."
+  ],
+  [
+   "apa-itu-perencanaan-pengadaan",
+   "dropped brand sign-off",
+   "Sobat Pengadaan — Memahami Aturan, Memudahkan Pengadaan."
+  ],
+  [
+   "apa-itu-rup",
+   "dropped brand sign-off",
+   "Sobat Pengadaan — Memahami Aturan, Memudahkan Pengadaan."
+  ],
+  [
+   "apa-itu-identifikasi-kebutuhan",
+   "dropped brand sign-off",
+   "Sobat Pengadaan — Memahami Aturan, Memudahkan Pengadaan."
+  ],
+  [
+   "apa-itu-spesifikasi-teknis",
+   "dropped brand sign-off",
+   "Sobat Pengadaan — Memahami Aturan, Memudahkan Pengadaan."
+  ],
+  [
+   "apa-itu-kak",
+   "dropped brand sign-off",
+   "Sobat Pengadaan — Memahami Aturan, Memudahkan Pengadaan."
+  ],
+  [
+   "apa-itu-hps",
+   "dropped brand sign-off",
+   "Sobat Pengadaan — Memahami Aturan, Memudahkan Pengadaan."
+  ],
+  [
+   "bagaimana-hps-disusun",
+   "dropped brand sign-off",
+   "Sobat Pengadaan — Memahami Aturan, Memudahkan Pengadaan."
+  ],
+  [
+   "apa-itu-rancangan-kontrak",
+   "dropped brand sign-off",
+   "Sobat Pengadaan — Memahami Aturan, Memudahkan Pengadaan."
+  ],
+  [
+   "yang-perlu-disiapkan-sebelum-pemilihan",
+   "dropped brand sign-off",
+   "Sobat Pengadaan — Memahami Aturan, Memudahkan Pengadaan."
+  ],
+  [
+   "apa-itu-tender",
+   "dropped brand sign-off",
+   "Sobat Pengadaan — Memahami Aturan, Memudahkan Pengadaan."
+  ],
+  [
+   "apa-itu-pengadaan-langsung",
+   "dropped brand sign-off",
+   "Sobat Pengadaan — Memahami Aturan, Memudahkan Pengadaan."
+  ],
+  [
+   "apa-itu-e-purchasing",
+   "dropped brand sign-off",
+   "Sobat Pengadaan — Memahami Aturan, Memudahkan Pengadaan."
+  ],
+  [
+   "apa-itu-seleksi",
+   "dropped brand sign-off",
+   "Sobat Pengadaan — Memahami Aturan, Memudahkan Pengadaan."
+  ],
+  [
+   "tahapan-pemilihan-penyedia",
+   "dropped brand sign-off",
+   "Sobat Pengadaan — Memahami Aturan, Memudahkan Pengadaan."
+  ],
+  [
+   "apa-itu-evaluasi-administrasi",
+   "dropped brand sign-off",
+   "Sobat Pengadaan — Memahami Aturan, Memudahkan Pengadaan."
+  ],
+  [
+   "apa-itu-evaluasi-teknis",
+   "dropped brand sign-off",
+   "Sobat Pengadaan — Memahami Aturan, Memudahkan Pengadaan."
+  ],
+  [
+   "apa-itu-evaluasi-harga",
+   "dropped brand sign-off",
+   "Sobat Pengadaan — Memahami Aturan, Memudahkan Pengadaan."
+  ],
+  [
+   "apa-itu-evaluasi-kualifikasi",
+   "dropped brand sign-off",
+   "Sobat Pengadaan — Memahami Aturan, Memudahkan Pengadaan."
+  ],
+  [
+   "kesalahan-yang-menyebabkan-penawaran-gugur",
+   "dropped brand sign-off",
+   "Sobat Pengadaan — Memahami Aturan, Memudahkan Pengadaan."
+  ],
+  [
+   "checklist-sebelum-mengikuti-tender",
+   "dropped brand sign-off",
+   "Sobat Pengadaan — Memahami Aturan, Memudahkan Pengadaan."
+  ],
+  [
+   "dokumen-yang-perlu-disiapkan-penyedia",
+   "dropped brand sign-off",
+   "Sobat Pengadaan — Memahami Aturan, Memudahkan Pengadaan."
+  ],
+  [
+   "cara-membaca-dokumen-pemilihan",
+   "dropped brand sign-off",
+   "Sobat Pengadaan — Memahami Aturan, Memudahkan Pengadaan."
+  ],
+  [
+   "kesalahan-umum-penyedia-saat-mengikuti-tender",
+   "dropped brand sign-off",
+   "Sobat Pengadaan — Memahami Aturan, Memudahkan Pengadaan."
+  ],
+  [
+   "tender-readiness-checklist",
+   "dropped brand sign-off",
+   "Sobat Pengadaan — Memahami Aturan, Memudahkan Pengadaan."
+  ],
+  [
+   "tender-readiness-checklist",
+   "CTA heading removed",
+   "Dapatkan tender readiness checklist lengkap"
+  ],
+  [
+   "tender-readiness-checklist",
+   "CTA removed (points to unreleased download or product)",
+   "Ingin checklist yang lebih lengkap dan siap pakai? Kami menyediakan Tender Readiness Checklist dalam format Excel/Google Sheets interaktif yang mencakup:"
+  ],
+  [
+   "tender-readiness-checklist",
+   "CTA removed (points to unreleased download or product)",
+   "Kunjungi sobatpengadaan.id untuk mendapatkan Tender Readiness Checklist dan produk digital lainnya."
+  ],
+  [
+   "apa-itu-persiapan-pemilihan-oleh-pokja",
+   "dropped brand sign-off",
+   "Sobat Pengadaan — Memahami Aturan, Memudahkan Pengadaan."
+  ],
+  [
+   "apa-itu-mini-kompetisi",
+   "dropped brand sign-off",
+   "Sobat Pengadaan — Memahami Aturan, Memudahkan Pengadaan."
+  ]
+ ]
+}
