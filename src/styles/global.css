@@ -260,6 +260,13 @@ mark.stabilo {
 .prose th { text-align: left; font-family: var(--display); text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.95rem; color: var(--slate); border-bottom: 3px solid var(--slate); padding: 0.55rem 0.8rem 0.55rem 0; white-space: nowrap; }
 .prose td { padding: 0.6rem 0.8rem 0.6rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
 .prose hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
+.prose blockquote {
+  margin: 1.4rem 0; padding: 0.9rem 1.15rem; background: var(--white);
+  border: 1px solid var(--rule); border-left: 4px solid var(--gold);
+  color: var(--ink);
+}
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
 
 .prose .task-list-item { list-style: none; margin-left: -1.4rem; display: flex; gap: 0.7rem; align-items: flex-start; padding: 0.55rem 0.4rem; border-bottom: 1px solid var(--rule); }
 .prose .task-list-item input {

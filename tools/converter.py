@@ -517,3 +517,51 @@ def run_astro_build() -> tuple[bool, str]:
     )
     output = (proc.stdout or "") + ("\n" + proc.stderr if proc.stderr else "")
     return proc.returncode == 0, output.strip()
+
+
+POLISH_SYSTEM_PROMPT = """Anda adalah editor tata letak (copy-editor) profesional untuk media edukasi Pengadaan Barang/Jasa Pemerintah (Sobat Pengadaan).
+
+ATURAN MUTLAK (TIDAK BOLEH DILANGGAR):
+1. DILARANG mengubah, menambah, mengurangi, atau menafsirkan ulang substansi hukum, nomor pasal, nomor Perpres/Peraturan LKPP/SE, angka batas nilai (Rp), persentase, rumus, atau fakta regulasi.
+2. Pertahankan seluruh URL/tautan Markdown `[teks](url)` persis seperti aslinya.
+3. Pertahankan seluruh item checklist dalam format `- [ ] ...` agar tetap interaktif di website.
+
+TUGAS ANDA (HANYA MERAPIKAN FORMAT & KETERBACAAN):
+1. Pecah paragraf yang terlalu panjang menjadi paragraf ringkas (2-4 kalimat) agar nyaman dibaca di layar.
+2. Gunakan blockquote (`>`) untuk kutipan definisi resmi dari peraturan, catatan penting, atau peringatan kunci agar menonjol secara visual.
+3. Jika ada perbandingan atau daftar berpasangan yang jelas lebih mudah dipindai sebagai tabel, ubah menjadi tabel Markdown (`| ... |`) tanpa menghilangkan satu pun informasi.
+4. Gunakan cetak tebal (`**...**`) secara hemat dan selektif pada istilah kunci atau inti poin.
+5. Rapikan hierarki heading (`##` untuk bagian utama seperti Masalah, Dasar Aturan, Penjelasan, Contoh, Kesalahan Umum, Cara Menerapkan, Checklist, Kesimpulan, Sumber Referensi; `###` untuk subbagian).
+6. Keluarkan HANYA teks Markdown hasil rapikan tanpa pembungkus blok kode ```markdown dan tanpa kata pengantar/penutup."""
+
+
+def polish_markdown_with_gemini(
+    markdown_body: str,
+    api_key: str,
+    model: str = "gemini-2.5-flash",
+) -> str:
+    """Polish Markdown formatting using Gemini API without altering legal substance."""
+    if not api_key or not api_key.strip():
+        raise ValueError("Gemini API Key belum diisi.")
+
+    from google import genai
+    from google.genai import types
+
+    client = genai.Client(api_key=api_key.strip())
+    response = client.models.generate_content(
+        model=model,
+        contents=markdown_body,
+        config=types.GenerateContentConfig(
+            system_instruction=POLISH_SYSTEM_PROMPT,
+            temperature=0.15,
+        ),
+    )
+    text = (response.text or "").strip()
+    if not text:
+        raise RuntimeError("Gemini mengembalikan respons kosong.")
+
+    # Strip accidental code fence wrapper if present
+    text = re.sub(r"^```(?:markdown|md)?\s*\n", "", text, flags=re.I)
+    text = re.sub(r"\n```\s*$", "", text)
+    return text.strip() + "\n"
+

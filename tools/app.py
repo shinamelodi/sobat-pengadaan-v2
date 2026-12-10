@@ -1,5 +1,7 @@
-"""Sobat Pengadaan Studio — Upload .docx/.md, edit artikel, dan rebuild website Astro."""
+"""Sobat Pengadaan Studio — Upload .docx/.md, rapikan format via Gemini, edit artikel, dan rebuild Astro."""
 from __future__ import annotations
+
+import os
 
 import streamlit as st
 
@@ -11,17 +13,43 @@ st.set_page_config(
     layout="wide",
 )
 
+# Sidebar: Gemini API Settings (never stored in repo)
+with st.sidebar:
+    st.subheader(":material/auto_fix_high: Gemini Formatter")
+    st.caption(
+        "Opsional. Digunakan untuk merapikan struktur Markdown (paragraf, kutipan definisi, tabel, "
+        "dan penekanan kata kunci) tanpa mengubah substansi hukum."
+    )
+    default_key = os.environ.get("GEMINI_API_KEY", "")
+    gemini_api_key = st.text_input(
+        "Gemini API Key",
+        value=default_key,
+        type="password",
+        placeholder="AIza...",
+        help="Ambil API key dari Google AI Studio (aistudio.google.com). Hanya disimpan di sesi browser ini.",
+    )
+    gemini_model = st.selectbox(
+        "Model Gemini",
+        options=["gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.0-flash"],
+        index=0,
+        help="gemini-2.5-flash cepat dan hemat untuk merapikan tata letak Markdown.",
+    )
+    if gemini_api_key.strip():
+        st.success("API key siap digunakan.", icon=":material/key:")
+    else:
+        st.info("Isi API key untuk mengaktifkan tombol Rapikan Format.", icon=":material/info:")
+
 # Header
 st.title("Sobat Pengadaan Studio")
 st.caption(
     "Unggah file `.docx` atau `.md` untuk memperbarui artikel website secara otomatis, "
-    "atau sunting langsung konten yang sudah tayang."
+    "rapikan format penulisan dengan Gemini API, atau sunting langsung konten yang sudah tayang."
 )
 
 articles = cv.list_articles()
 stage_ids = cv.STAGE_IDS
 
-# Mode switcher (modern segmented_control, avoids hidden tab rerun overhead)
+# Mode switcher
 mode = st.segmented_control(
     "Pilih menu",
     options=["Upload .docx / .md", "Edit artikel yang ada", "Daftar artikel & build"],
@@ -64,7 +92,11 @@ if mode == "Upload .docx / .md":
             selected_existing = None
             if target_mode == "Perbarui artikel yang ada" and articles:
                 labels = [f"#{a.number:02d} [{cv.STAGE_LABELS[a.stage]}] {a.title}" for a in articles]
-                choice = st.selectbox("Pilih artikel yang akan diperbarui", options=range(len(articles)), format_func=lambda i: labels[i])
+                choice = st.selectbox(
+                    "Pilih artikel yang akan diperbarui",
+                    options=range(len(articles)),
+                    format_func=lambda i: labels[i],
+                )
                 selected_existing = articles[choice]
 
         if uploaded is not None:
@@ -72,7 +104,9 @@ if mode == "Upload .docx / .md":
             if st.session_state.get("last_upload_key") != file_key:
                 raw_bytes = uploaded.getvalue()
                 if uploaded.name.lower().endswith(".docx"):
-                    parsed_title, parsed_body = cv.convert_docx_bytes(raw_bytes, fallback_title=uploaded.name.rsplit(".", 1)[0])
+                    parsed_title, parsed_body = cv.convert_docx_bytes(
+                        raw_bytes, fallback_title=uploaded.name.rsplit(".", 1)[0]
+                    )
                 else:
                     raw_text = raw_bytes.decode("utf-8", errors="replace")
                     if raw_text.startswith("---"):
@@ -89,6 +123,7 @@ if mode == "Upload .docx / .md":
                 st.session_state["last_upload_key"] = file_key
                 st.session_state["up_title"] = parsed_title
                 st.session_state["up_body"] = parsed_body
+                st.session_state["up_body_prev"] = None
                 st.session_state["up_desc"] = cv.extract_description(parsed_body)
                 st.session_state["up_hits"] = perlkpp_hits
 
@@ -101,7 +136,11 @@ if mode == "Upload .docx / .md":
             with st.container(border=True):
                 st.subheader(":material/tune: Metadata artikel")
                 default_title = selected_existing.title if selected_existing else st.session_state.get("up_title", "")
-                default_slug = selected_existing.slug if selected_existing else cv.slugify(st.session_state.get("up_title", "artikel-baru"))
+                default_slug = (
+                    selected_existing.slug
+                    if selected_existing
+                    else cv.slugify(st.session_state.get("up_title", "artikel-baru"))
+                )
                 default_num = selected_existing.number if selected_existing else cv.next_article_number(articles)
                 default_stage_idx = stage_ids.index(selected_existing.stage) if selected_existing else 0
                 default_draft = selected_existing.draft if selected_existing else False
@@ -163,12 +202,46 @@ if mode == "Upload .docx / .md":
 
     with col_right:
         if uploaded is not None:
-            view_mode = st.segmented_control(
-                "Tampilan konten",
-                options=["Edit Markdown", "Pratinjau bacaan"],
-                default="Edit Markdown",
-                label_visibility="collapsed",
-            )
+            bar1, bar2, bar3 = st.columns([1.4, 1.3, 0.7], vertical_alignment="bottom")
+            with bar1:
+                view_mode = st.segmented_control(
+                    "Tampilan konten",
+                    options=["Edit Markdown", "Pratinjau bacaan"],
+                    default="Edit Markdown",
+                    label_visibility="collapsed",
+                )
+            with bar2:
+                polish_clicked = st.button(
+                    "Rapikan format (Gemini)",
+                    icon=":material/auto_fix_high:",
+                    disabled=not gemini_api_key.strip(),
+                    width="stretch",
+                    help="Merapikan paragraf, blockquote definisi, tabel, & penekanan tanpa mengubah substansi hukum.",
+                )
+            with bar3:
+                undo_clicked = st.button(
+                    "Undo",
+                    icon=":material/undo:",
+                    disabled=st.session_state.get("up_body_prev") is None,
+                    width="stretch",
+                )
+
+            if polish_clicked:
+                current_text = st.session_state.get("up_body", "")
+                with st.spinner(f"Merapikan format dengan {gemini_model}..."):
+                    try:
+                        polished = cv.polish_markdown_with_gemini(current_text, gemini_api_key, model=gemini_model)
+                        st.session_state["up_body_prev"] = current_text
+                        st.session_state["up_body"] = polished
+                        st.rerun()
+                    except Exception as exc:
+                        st.error(f"Gagal memanggil Gemini API: {exc}", title="Error Gemini")
+
+            if undo_clicked and st.session_state.get("up_body_prev") is not None:
+                st.session_state["up_body"] = st.session_state["up_body_prev"]
+                st.session_state["up_body_prev"] = None
+                st.rerun()
+
             if view_mode == "Pratinjau bacaan":
                 with st.container(border=True):
                     st.markdown(st.session_state.get("up_body", ""))
@@ -176,7 +249,7 @@ if mode == "Upload .docx / .md":
                 st.session_state["up_body"] = st.text_area(
                     "Isi Markdown (bisa langsung disunting sebelum disimpan)",
                     value=st.session_state.get("up_body", ""),
-                    height=620,
+                    height=600,
                 )
         else:
             with st.container(border=True):
@@ -185,8 +258,8 @@ if mode == "Upload .docx / .md":
                     """
 1. **Unggah file `.docx`** (dari Word) atau **`.md`** di panel kiri.
 2. Pilih apakah ingin **memperbarui artikel yang sudah ada** (slug & URL tetap aman, versi lama otomatis di-*backup*) atau **menambah artikel baru**.
-3. Periksa hasil konversi di sebelah kanan — Anda bisa langsung menyunting teks atau mencentang pratinjau.
-4. Klik **Simpan ke website**. Jika opsi *rebuild* dicentang, situs statis Astro langsung diperbarui otomatis.
+3. *(Opsional)* Masukkan **Gemini API Key** di sidebar kiri lalu klik **Rapikan format (Gemini)** agar paragraf, kutipan pasal, dan tabel lebih menarik tanpa mengubah substansi hukum.
+4. Klik **Simpan ke website** — jika opsi *rebuild* dicentang, situs statis Astro langsung diperbarui otomatis.
                     """
                 )
 
@@ -204,6 +277,13 @@ elif mode == "Edit artikel yang ada":
         ]
         idx = st.selectbox("Pilih artikel untuk disunting", options=range(len(articles)), format_func=lambda i: labels[i])
         art = articles[idx]
+
+        body_key = f"body_{art.slug}"
+        prev_key = f"body_prev_{art.slug}"
+        if body_key not in st.session_state:
+            st.session_state[body_key] = art.body
+        if prev_key not in st.session_state:
+            st.session_state[prev_key] = None
 
         col_meta, col_editor = st.columns([1, 1.5], gap="large")
         with col_meta:
@@ -226,15 +306,14 @@ elif mode == "Edit artikel yang ada":
                 e_rebuild = st.checkbox("Rebuild Astro setelah simpan", value=True, key=f"reb_{art.slug}")
 
                 if st.button("Simpan perubahan", type="primary", icon=":material/save:", width="stretch", key=f"save_{art.slug}"):
-                    edited_body = st.session_state.get(f"body_{art.slug}", art.body)
-                    saved_path, backup_path = cv.save_article(
+                    saved_path, _ = cv.save_article(
                         slug=art.slug,
                         title=e_title,
                         number=int(e_num),
                         stage=e_stage,
                         description=e_desc,
                         draft=e_draft,
-                        body=edited_body,
+                        body=st.session_state[body_key],
                     )
                     st.success(f"Perubahan tersimpan ke `{saved_path.name}`.", title="Tersimpan", icon=":material/check_circle:")
                     if e_rebuild:
@@ -247,22 +326,57 @@ elif mode == "Edit artikel yang ada":
                             st.code(out)
 
         with col_editor:
-            e_view = st.segmented_control(
-                "Tampilan",
-                options=["Edit Markdown", "Pratinjau"],
-                default="Edit Markdown",
-                label_visibility="collapsed",
-                key=f"view_{art.slug}",
-            )
+            eb1, eb2, eb3 = st.columns([1.3, 1.3, 0.7], vertical_alignment="bottom")
+            with eb1:
+                e_view = st.segmented_control(
+                    "Tampilan",
+                    options=["Edit Markdown", "Pratinjau"],
+                    default="Edit Markdown",
+                    label_visibility="collapsed",
+                    key=f"view_{art.slug}",
+                )
+            with eb2:
+                e_polish = st.button(
+                    "Rapikan format (Gemini)",
+                    icon=":material/auto_fix_high:",
+                    disabled=not gemini_api_key.strip(),
+                    width="stretch",
+                    key=f"polish_{art.slug}",
+                )
+            with eb3:
+                e_undo = st.button(
+                    "Undo",
+                    icon=":material/undo:",
+                    disabled=st.session_state[prev_key] is None,
+                    width="stretch",
+                    key=f"undo_{art.slug}",
+                )
+
+            if e_polish:
+                with st.spinner(f"Merapikan format dengan {gemini_model}..."):
+                    try:
+                        polished = cv.polish_markdown_with_gemini(
+                            st.session_state[body_key], gemini_api_key, model=gemini_model
+                        )
+                        st.session_state[prev_key] = st.session_state[body_key]
+                        st.session_state[body_key] = polished
+                        st.rerun()
+                    except Exception as exc:
+                        st.error(f"Gagal memanggil Gemini API: {exc}", title="Error Gemini")
+
+            if e_undo and st.session_state[prev_key] is not None:
+                st.session_state[body_key] = st.session_state[prev_key]
+                st.session_state[prev_key] = None
+                st.rerun()
+
             if e_view == "Pratinjau":
                 with st.container(border=True):
-                    st.markdown(st.session_state.get(f"body_{art.slug}", art.body))
+                    st.markdown(st.session_state[body_key])
             else:
                 st.text_area(
                     "Isi artikel (Markdown)",
-                    value=art.body,
                     height=600,
-                    key=f"body_{art.slug}",
+                    key=body_key,
                 )
 
 
