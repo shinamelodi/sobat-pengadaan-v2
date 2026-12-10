@@ -30,9 +30,9 @@ with st.sidebar:
     )
     gemini_model = st.selectbox(
         "Model Gemini",
-        options=["gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.0-flash"],
+        options=["gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3.5-pro"],
         index=0,
-        help="gemini-2.5-flash cepat dan hemat untuk merapikan tata letak Markdown.",
+        help="gemini-3.5-flash-lite cepat dan hemat untuk merapikan tata letak Markdown.",
     )
     if gemini_api_key.strip():
         st.success("API key siap digunakan.", icon=":material/key:")

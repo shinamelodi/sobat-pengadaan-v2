@@ -538,7 +538,7 @@ TUGAS ANDA (HANYA MERAPIKAN FORMAT & KETERBACAAN):
 def polish_markdown_with_gemini(
     markdown_body: str,
     api_key: str,
-    model: str = "gemini-2.5-flash",
+    model: str = "gemini-3.5-flash-lite",
 ) -> str:
     """Polish Markdown formatting using Gemini API without altering legal substance."""
     if not api_key or not api_key.strip():
